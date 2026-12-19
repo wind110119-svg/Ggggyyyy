@@ -208,11 +208,12 @@ button:focus-visible{outline:3px solid #2F6FD6;outline-offset:2px}
 .bcard{background:#fff;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px;flex:none}
 .bhd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .bhd h2{margin:0;font-size:18px;font-weight:900}
-.bhd span{font-size:14px;font-weight:700;color:#3D5A80;white-space:nowrap}
+.bhd span{font-size:14px;font-weight:700;color:#3D5A80;white-space:nowrap;text-align:right}
 .grid6 span{height:auto;aspect-ratio:1;border-radius:12px;background:#FFF4D6;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,6.4vw,30px)}
 .grid6 span.none{background:none;border:2px dashed #C9DDEE;color:#9FB4C8;font-size:12px;font-weight:700}
 .grid6 span.new{background:#FFC93C}
 /* v3 additions */
+.sticker.pend{border-style:dashed;border-color:#C9DDEE;color:#9FB4C8;font-size:clamp(56px,9dvh,80px);transform:none}
 .prow .plabel{flex:none;max-width:55%}
 .prow.lv .plabel{width:70px;white-space:nowrap}
 .prow.lv .seg{flex:1}
@@ -500,7 +501,7 @@ zh:{
   hBlocks:'一條是 10，一個小方塊是 1', hBreak:'拆開 1 條（10）變成 10 個小方塊，再拿走',
   hMulRep:'{n} 個 {m} 相加：{expr}', hMulTable:'背背看 {a} 的九九乘法：{a} × {b} = ?', hDivThink:'想一想：幾 × {b} = {a}？', hDivShare:'把 {a} 個平分到 {b} 個盤子，每盤一樣多',
   hMissAdd:'{k} 再加幾個會變成 {c}？', hMissSub:'{a} 要拿走幾個，才會剩 {c}？', hMissSubA:'想一想：{c} + {b} = ?', hCmp:'先算出 {e} 是多少，再和 {k} 比', hCmpg:'兩邊一個一個配對看看',
-  endTitle:'完成一回合！', got1:'你得到一張新貼紙！', gotN:'你得到 {n} 張新貼紙！', gotTrophy:'貼紙本集滿了！送你一座獎盃', bookDone:'集滿了！',
+  ptsUp:'答對 {n} 題，離新貼紙更近了！', toNext:'再答對 {n} 題就有新貼紙', endTitle:'完成一回合！', got1:'你得到一張新貼紙！', gotN:'你得到 {n} 張新貼紙！', gotTrophy:'貼紙本集滿了！送你一座獎盃', bookDone:'集滿了！',
   tileQ:'題', tileFirst:'一次就答對', again:'再玩一回合', home:'回首頁', bookTitle:'{name} 的貼紙本', trophies:'🏆 ×{n}',
   limitReached:'今天的回合玩完囉！明天再來玩吧', restBtn:'去休息一下', restTitle:'休息一下吧！', restBody:'看看遠方、動動身體，眼睛也要休息喔。', restDone:'休息好了，繼續玩',
   whoTitle:'誰要玩？', whoHint:'要新增或修改小朋友，請家長到設定（按住齒輪 2 秒）', switchKid:'換人',
@@ -539,7 +540,7 @@ en:{
   hBlocks:'Each bar is 10, each small cube is 1', hBreak:'Break one bar (10) into 10 cubes, then take away',
   hMulRep:'Add {m}, {n} times: {expr}', hMulTable:'Think of the {a} times table: {a} × {b} = ?', hDivThink:'Think: what × {b} = {a}?', hDivShare:'Share {a} onto {b} plates, the same on each',
   hMissAdd:'What do you add to {k} to make {c}?', hMissSub:'Take how many from {a} to leave {c}?', hMissSubA:'Think: {c} + {b} = ?', hCmp:'Work out {e} first, then compare with {k}', hCmpg:'Match them up one by one',
-  endTitle:'Round complete!', got1:'You got a new sticker!', gotN:'You got {n} new stickers!', gotTrophy:'Sticker book complete! Here’s a trophy', bookDone:'Complete!',
+  ptsUp:'{n} right answers — a new sticker is getting closer!', toNext:'{n} more right answers for a new sticker', endTitle:'Round complete!', got1:'You got a new sticker!', gotN:'You got {n} new stickers!', gotTrophy:'Sticker book complete! Here’s a trophy', bookDone:'Complete!',
   tileQ:'questions', tileFirst:'right first try', again:'Play again', home:'Home', bookTitle:'{name}’s sticker book', trophies:'🏆 ×{n}',
   limitReached:'That’s all the rounds for today. See you tomorrow!', restBtn:'Take a break', restTitle:'Time for a break!', restBody:'Look far away and stretch — your eyes need a rest too.', restDone:'I’m rested — keep playing',
   whoTitle:'Who’s playing?', whoHint:'To add or edit players, parents can open settings (hold the gear for 2 seconds).', switchKid:'Switch player',
@@ -578,7 +579,7 @@ ja:{
   hBlocks:'ぼう 1ぽんで 10、ちいさい しかく 1こで 1', hBreak:'ぼうを 1ぽん（10）くずして しかく 10こに してから ひこう',
   hMulRep:'{m} を {n}かい たそう：{expr}', hMulTable:'{a}のだんの くくを おもいだそう：{a} × {b} = ?', hDivThink:'かんがえよう：なに × {b} = {a}？', hDivShare:'{a}こを {b}まいの おさらに おなじ かずずつ わけよう',
   hMissAdd:'{k} に いくつ たすと {c} に なる？', hMissSub:'{a} から いくつ ひくと {c} に なる？', hMissSubA:'かんがえよう：{c} + {b} = ?', hCmp:'さきに {e} を けいさんして、{k} と くらべよう', hCmpg:'ひとつずつ ペアに してみよう',
-  endTitle:'クリア！', got1:'あたらしい シールを ゲット！', gotN:'シールを {n}まい ゲット！', gotTrophy:'シールちょう コンプリート！トロフィーを どうぞ', bookDone:'コンプリート！',
+  ptsUp:'{n}もん せいかい！あたらしい シールに ちかづいたよ！', toNext:'あと {n}もん せいかいで あたらしい シール', endTitle:'クリア！', got1:'あたらしい シールを ゲット！', gotN:'シールを {n}まい ゲット！', gotTrophy:'シールちょう コンプリート！トロフィーを どうぞ', bookDone:'コンプリート！',
   tileQ:'もん', tileFirst:'1かいで せいかい', again:'もういちど あそぶ', home:'ホームへ', bookTitle:'{name}の シールちょう', trophies:'🏆 ×{n}',
   limitReached:'きょうの ラウンドは おしまい！また あした あそぼう', restBtn:'きゅうけいする', restTitle:'ひとやすみ しよう！', restBody:'とおくを みて、からだを うごかそう。めも やすめてね。', restDone:'やすんだ！つづける',
   whoTitle:'だれが あそぶ？', whoHint:'こどもの ついか・へんしゅうは、おうちの人が せってい（はぐるまを 2びょう）から どうぞ', switchKid:'こうたい',
@@ -705,6 +706,7 @@ var OPS = {
   div:{sym:'÷', bg:'#8FE0D2', ink:'#0F7F73', ages:[6,7]}
 };
 var OPORDER = ['cnt','add','sub','mul','div'];
+var PTS = 10;   // correct answers needed per sticker
 var CNTMAX = {3:[3,5,10], 4:[10,15,20]};
 var FXTYPES = ['confetti','stars','balloons','fireworks','hearts','rain'];
 var STAR = 'M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z';
@@ -723,7 +725,7 @@ var KEY = 'numgame.v1';
 function guessLang(){ var l = (navigator.language || 'zh').toLowerCase(); return l.indexOf('ja') === 0 ? 'ja' : l.indexOf('zh') === 0 ? 'zh' : 'en'; }
 function defaults(){ return {v:3, settings:{lang:guessLang(), perRound:10, voice:true, sfx:true, hint:'auto', autoNext:false, dailyLimit:0, breakMin:0}, profiles:[], current:null, onboarded:false}; }
 function uid(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
-function newProfile(name, avatar, age){ return {id:uid(), name:name, avatar:avatar, age:age, opsByAge:{}, books:{}, trophies:{}, log:[], rounds:[], lv:{}, review:[]}; }
+function newProfile(name, avatar, age){ return {id:uid(), name:name, avatar:avatar, age:age, opsByAge:{}, books:{}, trophies:{}, log:[], rounds:[], lv:{}, review:[], pts:{}}; }
 function fixProfile(p){
   var d = newProfile(p.name || 'Kid', p.avatar || AVATARS[0], AGE[p.age] ? p.age : 5);
   for(var k in d){ if(p[k] === undefined) p[k] = d[k]; }
@@ -1357,7 +1359,7 @@ function startRound(){
   pickVoice();
   var ops = opsFor(p);
   var pre = p.review.filter(function(d){ return d.age === p.age && ops.indexOf(d.op) >= 0; }).slice(0, 2);
-  R = {p:p, age:p.age, ops:ops, n:S.settings.perRound, i:0, results:[], first:0, opCount:{}, retry:[], pre:pre};
+  R = {p:p, age:p.age, ops:ops, n:S.settings.perRound, i:0, results:[], first:0, opCount:{}, retry:[], pre:pre, pts:{}};
   show('game');
   nextQ();
 }
@@ -1559,6 +1561,7 @@ function correct(){
   var first = R.attempts === 0;
   if(first) R.first++;
   R.results.push(first ? 'gold' : 'help');
+  var pk = bookKey(R.q.op, R.age); R.pts[pk] = (R.pts[pk] || 0) + 1;
   finishQ(first);
   sfx.ok();
   R.msg = '';
@@ -1640,42 +1643,44 @@ $('#quitBtn').addEventListener('click', function(){ $('#leave').classList.remove
 function endRound(){
   var p = R.p;
   p.rounds.push(Date.now()); if(p.rounds.length > 1000) p.rounds = p.rounds.slice(-1000);
-  var ops = Object.keys(R.opCount).sort(function(x,y){ return R.opCount[y] - R.opCount[x]; });
-  var earn = ops.filter(function(o){ return R.opCount[o] >= 2; });
-  if(!earn.length) earn = [ops[0]];
-  var got = [];
-  earn.forEach(function(op){
-    var key = bookKey(op, R.age), have = owned(p, key).slice();
-    var left = range(30).filter(function(i){ return have.indexOf(i) < 0; });
-    if(left.length){
-      var idx = pick(left); have.push(idx); p.books[key] = have;
-      got.push({key:key, op:op, em:pool(key).e[idx], idx:idx, done: have.length === 30});
-    } else {
-      p.trophies[key] = (p.trophies[key] || 0) + 1;
-      got.push({key:key, op:op, em:'🏆', trophy:true});
+  // points → stickers: every correct answer = 1 point for that book; 10 points = 1 sticker; leftovers carry over
+  var got = [], keys = Object.keys(R.opCount).map(function(op){ return bookKey(op, R.age); });
+  var gained = 0;
+  keys.forEach(function(key){
+    var add = R.pts[key] || 0; gained += add;
+    var pts = (p.pts[key] || 0) + add, op = key.split('-')[0];
+    while(pts >= PTS){
+      pts -= PTS;
+      var have = owned(p, key).slice(), left = range(30).filter(function(i){ return have.indexOf(i) < 0; });
+      if(left.length){ var idx = pick(left); have.push(idx); p.books[key] = have; got.push({key:key, op:op, em:pool(key).e[idx], idx:idx, done: have.length === 30}); }
+      else { p.trophies[key] = (p.trophies[key] || 0) + 1; got.push({key:key, op:op, em:'🏆', trophy:true}); }
     }
+    p.pts[key] = pts;
   });
   save();
   R.got = got;
   if(cur === 'game' && playStart){ playMs += Date.now() - playStart; playStart = Date.now(); }
   var newCount = got.filter(function(g){ return !g.trophy; }).length;
-  var msg = newCount === 0 ? t('gotTrophy') : newCount === 1 ? t('got1') : t('gotN', {n:newCount});
+  var msg = got.length === 0 ? t('ptsUp', {n:gained}) : newCount === 0 ? t('gotTrophy') : newCount === 1 ? t('got1') : t('gotN', {n:newCount});
   $('#endSub').textContent = msg;
-  $('#endNew').innerHTML = got.map(function(g){ return '<div class="sticker'+(got.length > 1 ? ' sm' : '')+'">'+g.em+'</div>'; }).join('');
+  $('#endNew').innerHTML = got.length ? got.map(function(g){ return '<div class="sticker'+(got.length > 1 ? ' sm' : '')+'">'+g.em+'</div>'; }).join('')
+    : '<div class="sticker pend"><span class="n">?</span></div>';
   $('#endTiles').innerHTML =
     '<div class="tile"><b class="n">'+R.n+'</b><span>'+t('tileQ')+'</span></div>'+
     '<div class="tile"><b class="n" style="color:#187A4B">'+R.first+'</b><span>'+t('tileFirst')+'</span></div>';
-  var eb = '';
-  got.forEach(function(g){
-    var n = owned(p, g.key).length, li = LI[L()];
-    eb += '<button class="erow press" data-book="'+g.key+'" style="width:100%;text-align:left"><span class="bk">'+opName(g.op)+'・'+t('ageLabel',{a:R.age})+'<small>'+pool(g.key).n[li]+(g.done ? '　'+t('bookDone') : '')+'</small></span>'+
-          '<span class="tr"><i style="width:'+(n/30*100)+'%"></i></span><span class="c n">'+n+'/30</span></button>';
+  var eb = '', li = LI[L()];
+  keys.forEach(function(key){
+    var op = key.split('-')[0], n = owned(p, key).length, pts = p.pts[key] || 0, full = n >= 30;
+    var gotHere = got.some(function(g){ return g.key === key && !g.trophy; });
+    eb += '<button class="erow press" data-book="'+key+'" style="width:100%;text-align:left"><span class="bk">'+opName(op)+'・'+pool(key).n[li]+' <span class="n" style="color:#3D5A80">'+n+'/30</span>'+
+          '<small>'+(gotHere && n === 30 ? t('bookDone') : t('toNext', {n:PTS - pts}))+'</small></span>'+
+          '<span class="tr" title="'+pts+'/'+PTS+'"><i style="width:'+(pts/PTS*100)+'%"></i></span><span class="c n">'+pts+'/'+PTS+'</span></button>';
   });
   $('#endBooks').innerHTML = eb;
   updateEndButtons();
   show('end');
   sfx.fan();
-  burst($('#endfx'), pick(['confetti','fireworks','stars','balloons']), got[0].em);
+  burst($('#endfx'), pick(['confetti','fireworks','stars','balloons']), got.length ? got[0].em : R.q.em);
   say(msg);
 }
 function updateEndButtons(){
@@ -1729,6 +1734,7 @@ function renderBook(){
   var key = bookKey(BV.op, BV.age), have = owned(p, key), Pl = pool(key), tro = p.trophies[key] || 0;
   $('#bTheme').textContent = Pl.n[li];
   $('#bCount').innerHTML = '<span class="n">'+have.length+' / 30</span>'+(tro ? '　'+t('trophies',{n:tro}) : '');
+  if(have.length < 30) $('#bCount').innerHTML += '<br><small style="font-size:12px">'+t('toNext', {n: PTS - (p.pts[key] || 0)})+'</small>';
   var g = '';
   for(var i=0;i<30;i++){
     if(have.indexOf(i) >= 0) g += '<span class="'+(BV.fresh.indexOf(key+':'+i) >= 0 ? 'new' : '')+'">'+Pl.e[i]+'</span>';
