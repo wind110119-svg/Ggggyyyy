@@ -62,19 +62,20 @@ button:focus-visible{outline:3px solid #2F6FD6;outline-offset:2px}
 .bar i{display:block;height:100%;width:0;border-radius:8px;background:#FFC93C;transition:width .4s}
 .cnt{font-size:18px;font-weight:600;color:#3D5A80;min-width:44px;text-align:right}
 .qcard{padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:12px;flex:0 1 auto;min-height:0;overflow-y:auto}
+.qin{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 .eq{display:flex;align-items:flex-start;justify-content:center;gap:8px}
 .opd{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:56px}
 .big{font-size:clamp(44px,7.6dvh,64px);font-weight:700;line-height:1}
 .sign{font-size:clamp(38px,6.6dvh,54px);font-weight:700;line-height:1.08}
 .stack{display:flex;flex-direction:column;align-items:center;gap:4px}
 .tf{display:grid;gap:2px;padding:5px;border-radius:12px;background:#EEF5FB;justify-items:center}
-.tf.box{border:3px solid #1F2A44;background:#fff}
+.tf.tbox{border:3px solid #1F2A44;background:#fff}
 .tf span{display:block;width:var(--es);height:calc(var(--es) * 1.18);font-size:var(--es);line-height:1.18;text-align:center;position:relative}
 .tf span.hl{background:#FFE3CC;border-radius:6px}
 .tf span.x i{opacity:.3}
 .tf span i{font-style:normal}
 .xm{position:absolute;left:-8%;top:-4%;width:116%;height:112%}
-.plates{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:330px}
+.plates{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:340px}
 .plate{width:var(--ps);height:var(--ps);border-radius:50%;background:#F1EAFE;border:3px solid #CDB8F5;display:grid;place-content:center;gap:0 1px;padding:6px}
 .plate span{font-size:var(--es);line-height:1.12;text-align:center}
 .vis{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -97,7 +98,7 @@ button:focus-visible{outline:3px solid #2F6FD6;outline-offset:2px}
 .chint{font-size:14px;font-weight:700;color:#3D5A80;text-align:center}
 .ch{min-height:clamp(62px,10dvh,88px);border-radius:24px;background:#fff;box-shadow:0 4px 0 #C9DDEE;display:flex;align-items:center;gap:12px;padding:6px 16px;text-align:left;width:100%}
 .ch .cn{width:50px;font-size:44px;font-weight:700;text-align:center;flex:none;line-height:1}
-.ch .ems{font-size:clamp(20px,3.2dvh,26px);line-height:1.15;display:flex;flex-wrap:wrap}
+.ch .ems{flex:1;min-width:0;font-size:clamp(28px,4.4dvh,36px);line-height:1.15;display:flex;flex-wrap:wrap}
 .ch.no{opacity:.35;pointer-events:none}
 .ch.yes{background:#E5F5EC;box-shadow:0 4px 0 #187A4B}
 .revealgo{margin-top:auto}
@@ -1149,7 +1150,7 @@ function textHint(q){
 }
 
 /* ---------- visual builders ---------- */
-function esFor(n){ return n <= 5 ? 32 : n <= 10 ? 22 : 18; }
+function esFor(n){ return n <= 5 ? 56 : n <= 10 ? 34 : 26; }
 function frames(n, em, opt){
   opt = opt || {};
   var cross = opt.cross || 0, ghost = opt.ghost || 0, total = n + ghost, es = opt.es || esFor(total), out = '', k = 0, rem = total;
@@ -1160,7 +1161,7 @@ function frames(n, em, opt){
     else if(total <= 10){ cols = 5; cells = 10; }
     else if(g === 10){ cols = 5; cells = 10; }
     else { cols = Math.min(5, g); cells = g; }
-    out += '<div class="tf'+(total > 10 && g === 10 ? ' box' : '')+(opt.labels ? ' lab' : '')+'" style="grid-template-columns:repeat('+cols+',1fr);--es:'+es+'px">';
+    out += '<div class="tf'+(total > 10 && g === 10 ? ' tbox' : '')+(opt.labels ? ' lab' : '')+'" style="grid-template-columns:repeat('+cols+',1fr);--es:'+es+'px">';
     for(var c=0;c<cells;c++){
       if(c < g){
         if(k >= n){ out += '<span class="gh"></span>'; }
@@ -1173,18 +1174,18 @@ function frames(n, em, opt){
   return '<div class="stack">'+out+'</div>';
 }
 function makeTen(q){
-  var a = q.a, r = q.a + q.b - 10, s = '<div class="stack"><div class="tf box" style="grid-template-columns:repeat(5,1fr);--es:20px">';
+  var a = q.a, r = q.a + q.b - 10, s = '<div class="stack"><div class="tf tbox" style="grid-template-columns:repeat(5,1fr);--es:30px">';
   for(var i=0;i<10;i++) s += '<span'+(i>=a?' class="hl"':'')+'>'+q.em+'</span>';
   s += '</div>';
   if(r > 0){
-    s += '<div class="tf" style="background:none;padding:2px;grid-template-columns:repeat('+Math.min(5,r)+',1fr);--es:20px">';
+    s += '<div class="tf" style="background:none;padding:2px;grid-template-columns:repeat('+Math.min(5,r)+',1fr);--es:30px">';
     for(var j=0;j<r;j++) s += '<span class="hl">'+q.em+'</span>';
     s += '</div>';
   }
   return s+'</div>';
 }
 function plates(groups, per, em){
-  var ps = per === 0 ? 56 : groups <= 3 ? 96 : groups <= 4 ? 80 : 68, sm = ps < 80, es = per <= 4 ? (sm ? 18 : 22) : per <= 6 ? (sm ? 14 : 18) : (sm ? 12 : 15);
+  var ps = per === 0 ? 56 : groups <= 2 ? 130 : groups <= 4 ? 104 : 92, es = Math.round(ps * (per <= 2 ? 0.3 : per <= 4 ? 0.25 : per <= 6 ? 0.19 : 0.155));
   var cols = per <= 1 ? 1 : per <= 4 ? 2 : per <= 9 ? 3 : 4, out = '<div class="plates">';
   for(var g=0; g<groups; g++){
     out += '<div class="plate" style="--ps:'+ps+'px;--es:'+es+'px;grid-template-columns:repeat('+cols+',auto)">';
@@ -1407,8 +1408,8 @@ function renderQ(){
     h += '<div class="eq n">' + tok(q.a) + '</div>';
     if(helped) tip = t('hCountOne');
   } else if(q.kind === 'cmpg'){
-    var es = esFor(Math.max(q.a, q.b));
-    h += '<div class="groups"><div class="grp">'+frames(q.a, q.em, {es: Math.min(es, 22)})+'</div><span class="vs n">?</span><div class="grp">'+frames(q.b, q.em, {es: Math.min(es, 22)})+'</div></div>';
+    var ges = Math.min(32, Math.floor(125 / Math.min(5, Math.max(q.a, q.b))) - 2);
+    h += '<div class="groups"><div class="grp">'+frames(q.a, q.em, {es: ges})+'</div><span class="vs n">?</span><div class="grp">'+frames(q.b, q.em, {es: ges})+'</div></div>';
     if(helped) tip = t('hCmpg');
   } else if(q.kind === 'cmp'){
     h += '<div class="eq n row">' + tok(q.a, 'mid') + signTok(q.op) + tok(q.b, 'mid') + '<span class="ring0"></span>' + tok(q.k, 'mid') + '</div>';
@@ -1418,7 +1419,7 @@ function renderQ(){
     h += '<div class="eq n row">' + A + signTok(q.op) + B + '<span class="sign">=</span>' + tok(q.res, 'mid') + '</div>';
     if(vis && q.small){
       if(q.op === 'add'){ var known = q.pos === 'b' ? q.a : q.b; v = frames(known, q.em, {ghost: q.res - known}); }
-      else if(q.pos === 'b'){ v = frames(q.a, q.em, {cross: R.attempts >= 2 || R.revealed ? q.a - q.res : 0, es: q.a <= 5 ? 34 : esFor(q.a)}); }
+      else if(q.pos === 'b'){ v = frames(q.a, q.em, {cross: R.attempts >= 2 || R.revealed ? q.a - q.res : 0, es: q.a <= 5 ? 54 : esFor(q.a)}); }
     }
     if(helped) tip = textHint(q);
   } else {
@@ -1431,7 +1432,7 @@ function renderQ(){
       } else if(q.op === 'add' && q.blocks){
         under = [blocks(q.a), blocks(q.b)]; if(helped) tip = t('hBlocks');
       } else if(q.op === 'sub' && q.small){
-        v = frames(q.a, q.em, {cross:q.b, es: q.a <= 5 ? 38 : esFor(q.a)});
+        v = frames(q.a, q.em, {cross:q.b, es: q.a <= 5 ? 60 : esFor(q.a)});
       } else if(q.op === 'sub' && q.blocks){
         var br = (q.a%10) < (q.b%10);
         v = blocks(q.a, {broken: br, crossTens: Math.floor(q.b/10), crossOnes: q.b%10}); if(helped) tip = br ? t('hBreak') : t('hBlocks');
@@ -1439,7 +1440,7 @@ function renderQ(){
         v = plates(q.a, q.b, q.em);
       } else if(q.op === 'div' && q.small){
         if(R.attempts >= 2 || R.revealed) v = plates(q.b, q.res, q.em);
-        else { v = frames(q.a, q.em, {es: q.a > 10 ? 16 : esFor(q.a)}) + plates(q.b, 0, q.em); if(helped) tip = t('hDivShare', {a:q.a, b:q.b}); }
+        else { v = frames(q.a, q.em, {es: q.a > 10 ? 16 : q.a > 5 ? 22 : 32}) + plates(q.b, 0, q.em); if(helped) tip = t('hDivShare', {a:q.a, b:q.b}); }
       }
     }
     if(q.kind === 'story') h += '<p class="story"'+(helped ? ' style="font-size:15px;line-height:1.5"' : '')+'>'+esc(storyText(q, false))+'</p>';
@@ -1450,8 +1451,20 @@ function renderQ(){
   if(v) h += '<div class="vis">'+v+'</div>';
   if(tip) h += '<p class="tip">'+tip+'</p>';
   if(R.age <= 4 || q.kind === 'count' || q.kind === 'pick' || q.kind === 'cmpg') h += '<button class="pill press" id="pill">'+SPK+esc(sentence(q))+'</button>';
-  $('#qcard').innerHTML = h;
+  $('#qcard').innerHTML = '<div class="qin">' + h + '</div>';
+  requestAnimationFrame(fitQ);
 }
+/* shrink the question card's content if bigger pictures don't fit on a small screen */
+function fitQ(){
+  var c = $('#qcard'), q = c && c.firstElementChild; if(!q) return;
+  q.style.zoom = '';
+  var maxW = 0; Array.prototype.forEach.call(q.children, function(el){ maxW = Math.max(maxW, el.offsetWidth, el.scrollWidth); });
+  var rw = maxW > q.clientWidth + 1 ? q.clientWidth / maxW : 1;
+  var avail = c.clientHeight - 32, rh = c.scrollHeight > c.clientHeight + 1 && avail > 0 ? avail / (q.scrollHeight) : 1;
+  var r = Math.max(0.55, Math.min(1, rw, rh));
+  if(r < 0.999) q.style.zoom = r.toFixed(3);
+}
+window.addEventListener('resize', function(){ if(cur === 'game') fitQ(); });
 function renderAns(){
   var q = R.q, h = '';
   if(R.mode === 'cmp'){ if(R.msg) h = '<div class="bubble">'+R.msg+'</div>'; $('#ansrow').innerHTML = h; return; }
